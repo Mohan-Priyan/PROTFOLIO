@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool &amp; Craft Details — Mohana Priyan K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-page">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MP</span>
+        <span class="brand-text">MohanProt<span class="accent">.</span></span>
+      </a>
+      <a href="index.html#skills" class="btn btn-ghost detail-back-btn">&larr; Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container detail-container">
+      <div class="detail-hero">
+        <div class="tool-badge-large" id="toolBadge">Ps</div>
+        <div>
+          <span class="section-kicker" id="toolCategory">TOOLKIT</span>
+          <h1 class="detail-title" id="toolName">Loading Tool...</h1>
+          <p class="detail-tagline" id="toolTagline"></p>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <section class="detail-card">
+          <h2>How I Use This Tool</h2>
+          <p id="toolDesc"></p>
+        </section>
+
+        <section class="detail-card">
+          <h2>Key Techniques &amp; Capabilities</h2>
+          <ul class="detail-list" id="toolCaps"></ul>
+        </section>
+      </div>
+
+      <section class="detail-card detail-tools-card">
+        <h2>Applied In Projects &amp; Showcase</h2>
+        <div class="chip-grid" id="toolUsedIn"></div>
+      </section>
+
+      <div class="detail-switcher">
+        <span class="switcher-label">Explore Other Design &amp; Tech Tools:</span>
+        <div class="switcher-links" id="otherTools"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mohana Priyan K. Graphic Design &amp; AI/DS Portfolio.</p>
+      <a href="index.html" class="back-top">Home &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'photoshop';
+      const data = window.PORTFOLIO_DATA?.tools?.[id] || window.PORTFOLIO_DATA?.tools?.['photoshop'];
+      if (!data) return;
+
+      document.title = `${data.name} — Mohana Priyan K`;
+      const badgeEl = document.getElementById('toolBadge');
+      badgeEl.textContent = data.badge;
+      badgeEl.style.borderColor = data.accent;
+      badgeEl.style.color = data.accent;
+
+      document.getElementById('toolCategory').textContent = data.category.toUpperCase();
+      document.getElementById('toolName').textContent = data.name;
+      document.getElementById('toolTagline').textContent = data.tagline;
+      document.getElementById('toolDesc').textContent = data.description;
+
+      document.getElementById('toolCaps').innerHTML = data.capabilities.map((c) => `<li>${c}</li>`).join('');
+      document.getElementById('toolUsedIn').innerHTML = data.usedIn
+        .map((u) => `<span class="tech-chip highlight">${u}</span>`)
+        .join('');
+
+      document.getElementById('otherTools').innerHTML = Object.values(window.PORTFOLIO_DATA.tools)
+        .filter((t) => t.id !== data.id)
+        .map((t) => `<a href="tool.html?id=${t.id}" class="tech-chip">${t.badge} &bull; ${t.name}</a>`)
+        .join('');
+    })();
+  </script>
+</body>
+</html>

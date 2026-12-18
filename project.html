@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details — Mohana Priyan K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-page">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MP</span>
+        <span class="brand-text">MohanProt<span class="accent">.</span></span>
+      </a>
+      <a href="index.html#projects" class="btn btn-ghost detail-back-btn">&larr; Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container detail-container" id="projectRoot">
+      <div class="detail-hero">
+        <div class="detail-kicker-row">
+          <span class="section-kicker" id="projNum">PROJECT</span>
+          <span class="detail-type-pill" id="projType">Category</span>
+        </div>
+        <h1 class="detail-title" id="projTitle">Loading Project...</h1>
+        <p class="detail-tagline" id="projTagline"></p>
+      </div>
+
+      <div class="detail-visual-box" id="projVisual"></div>
+
+      <div class="detail-highlights" id="projHighlights"></div>
+
+      <div class="detail-grid">
+        <section class="detail-card">
+          <h2>Project Overview</h2>
+          <p id="projOverview"></p>
+        </section>
+
+        <section class="detail-card">
+          <h2>Approach &amp; Execution</h2>
+          <ul class="detail-list" id="projApproach"></ul>
+        </section>
+      </div>
+
+      <section class="detail-card detail-tools-card">
+        <h2>Tools &amp; Technologies Used</h2>
+        <div class="chip-grid" id="projTools"></div>
+      </section>
+
+      <div class="detail-switcher">
+        <span class="switcher-label">Explore Other Projects:</span>
+        <div class="switcher-links" id="otherProjects"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mohana Priyan K. Graphic Design &amp; AI/DS Portfolio.</p>
+      <a href="index.html" class="back-top">Home &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'minimart';
+      const data = window.PORTFOLIO_DATA?.projects?.[id] || window.PORTFOLIO_DATA?.projects?.['minimart'];
+      if (!data) return;
+
+      document.title = `${data.title} — Mohana Priyan K`;
+      document.getElementById('projNum').textContent = data.num;
+      document.getElementById('projType').textContent = data.type;
+      document.getElementById('projTitle').textContent = data.title;
+      document.getElementById('projTagline').textContent = data.tagline;
+      document.getElementById('projOverview').textContent = data.overview;
+
+      const approachEl = document.getElementById('projApproach');
+      approachEl.innerHTML = data.approach.map((item) => `<li>${item}</li>`).join('');
+
+      const highlightsEl = document.getElementById('projHighlights');
+      highlightsEl.innerHTML = data.highlights
+        .map(
+          (h) => `
+          <div class="highlight-box">
+            <span class="h-label">${h.label}</span>
+            <strong class="h-val">${h.value}</strong>
+          </div>`
+        )
+        .join('');
+
+      const toolsEl = document.getElementById('projTools');
+      toolsEl.innerHTML = data.tools.map((t) => `<span class="tech-chip highlight">${t}</span>`).join('');
+
+      // Render project-specific SVG visual
+      const visualEl = document.getElementById('projVisual');
+      const visuals = {
+        'minimart': `
+          <svg viewBox="0 0 640 240" fill="none">
+            <rect x="20" y="16" width="600" height="208" rx="16" fill="#13131d" stroke="rgba(255,255,255,0.14)" />
+            <rect x="44" y="38" width="160" height="16" rx="8" fill="#ff4d2e" />
+            <rect x="510" y="38" width="84" height="16" rx="8" fill="rgba(255,255,255,0.15)" />
+            <rect x="44" y="76" width="170" height="124" rx="12" fill="#1c1c2b" stroke="rgba(255,255,255,0.08)" />
+            <rect x="58" y="90" width="142" height="62" rx="8" fill="rgba(255,77,46,0.22)" />
+            <rect x="58" y="164" width="90" height="8" rx="4" fill="#fff" opacity="0.75" />
+            <rect x="58" y="178" width="54" height="8" rx="4" fill="#c8ff2e" />
+            <rect x="234" y="76" width="170" height="124" rx="12" fill="#1c1c2b" stroke="rgba(255,255,255,0.08)" />
+            <rect x="248" y="90" width="142" height="62" rx="8" fill="rgba(124,92,255,0.24)" />
+            <rect x="248" y="164" width="96" height="8" rx="4" fill="#fff" opacity="0.75" />
+            <rect x="248" y="178" width="60" height="8" rx="4" fill="#c8ff2e" />
+            <rect x="424" y="76" width="170" height="124" rx="12" fill="#1c1c2b" stroke="rgba(255,255,255,0.08)" />
+            <rect x="438" y="90" width="142" height="62" rx="8" fill="rgba(200,255,46,0.18)" />
+            <rect x="438" y="164" width="84" height="8" rx="4" fill="#fff" opacity="0.75" />
+            <rect x="438" y="178" width="50" height="8" rx="4" fill="#c8ff2e" />
+          </svg>`,
+        'groundnut-ai': `
+          <svg viewBox="0 0 640 240" fill="none">
+            <rect x="20" y="16" width="600" height="208" rx="16" fill="#13131d" stroke="rgba(255,255,255,0.14)" />
+            <path d="M150 182 C105 128, 130 56, 226 48 C236 128, 204 176, 150 182 Z" fill="rgba(200,255,46,0.22)" stroke="#c8ff2e" stroke-width="2.5" />
+            <path d="M150 182 Q186 116 226 48" stroke="#c8ff2e" stroke-width="2" />
+            <line class="scan-line" x1="95" y1="115" x2="255" y2="115" stroke="#00d2ff" stroke-width="2.5" />
+            <g stroke="rgba(124,92,255,0.65)" stroke-width="2">
+              <line x1="310" y1="74" x2="410" y2="58" /><line x1="310" y1="74" x2="410" y2="120" />
+              <line x1="310" y1="166" x2="410" y2="120" /><line x1="310" y1="166" x2="410" y2="182" />
+              <line x1="410" y1="58" x2="520" y2="120" /><line x1="410" y1="120" x2="520" y2="120" /><line x1="410" y1="182" x2="520" y2="120" />
+            </g>
+            <circle cx="310" cy="74" r="10" fill="#7c5cff" /><circle cx="310" cy="166" r="10" fill="#7c5cff" />
+            <circle cx="410" cy="58" r="10" fill="#00d2ff" /><circle cx="410" cy="120" r="10" fill="#00d2ff" /><circle cx="410" cy="182" r="10" fill="#00d2ff" />
+            <circle cx="520" cy="120" r="15" fill="#c8ff2e" />
+          </svg>`,
+        'techpulse-posters': `
+          <div class="detail-poster-gallery">
+            <div class="mini-poster p-coral">
+              <span>TECH FEST // 2026</span>
+              <strong>DESIGN<br/>FUTURE</strong>
+              <small>PHOTOSHOP + AI</small>
+            </div>
+            <div class="mini-poster p-violet">
+              <span>WORKSHOP SERIES</span>
+              <strong>AI &amp; CODE<br/>SUMMIT</strong>
+              <small>TYPOGRAPHY</small>
+            </div>
+            <div class="mini-poster p-lime">
+              <span>CULTURAL NIGHT</span>
+              <strong>PULSE<br/>FESTIVAL</strong>
+              <small>PRINT FLYER</small>
+            </div>
+          </div>`,
+        'social-carousel-posters': `
+          <div class="detail-poster-gallery">
+            <div class="mini-poster p-violet">
+              <span>SLIDE 01</span>
+              <strong>COLOUR<br/>THEORY</strong>
+              <small>60-30-10 RULE</small>
+            </div>
+            <div class="mini-poster p-coral">
+              <span>SLIDE 02</span>
+              <strong>TYPE<br/>HIERARCHY</strong>
+              <small>DISPLAY + SANS</small>
+            </div>
+            <div class="mini-poster p-cyan">
+              <span>SLIDE 03</span>
+              <strong>GRID<br/>SYSTEMS</strong>
+              <small>INDESIGN</small>
+            </div>
+          </div>`
+      };
+      visualEl.innerHTML = visuals[data.id] || visuals['minimart'];
+
+      // Other projects switcher
+      const otherEl = document.getElementById('otherProjects');
+      otherEl.innerHTML = Object.values(window.PORTFOLIO_DATA.projects)
+        .filter((p) => p.id !== data.id)
+        .map((p) => `<a href="project.html?id=${p.id}" class="tech-chip">${p.title} &rarr;</a>`)
+        .join('');
+    })();
+  </script>
+</body>
+</html>

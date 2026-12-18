@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MohanProt — Mohana Priyan K | Graphic Designer &amp; AI/DS Portfolio</title>
+  <meta name="description" content="Portfolio of Mohana Priyan K — Graphic Designer, Visual Communicator, and B.Tech AI &amp; Data Science Graduate from Bangalore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Interactive Motion Background Canvas -->
+  <canvas id="motionCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="MohanProt Home">
+        <span class="brand-mark">MP</span>
+        <span class="brand-text">MohanProt<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#showcase">Graphics</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal">
+            <span class="pulse-dot"></span>
+            <span>Bangalore, Karnataka &bull; Available for Creative &amp; Tech Roles</span>
+          </div>
+
+          <h1 class="hero-title single-line reveal">
+            MOHANA <span class="gradient-text">PRIYAN K</span>
+          </h1>
+
+          <div class="kinetic-role reveal" aria-live="polite">
+            <span class="role-prefix">Crafting</span>
+            <span class="role-rotator" id="roleRotator">Visual Stories &amp; Brand Flyers</span>
+          </div>
+
+          <p class="hero-summary reveal">
+            A creative and motivated <strong>B.Tech graduate in Artificial Intelligence &amp; Data Science</strong>
+            with a strong passion for <strong>graphic design, typography, and visual communication</strong>.
+            Blending Adobe Creative Suite artistry with AI &amp; full-stack engineering.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#showcase" class="btn btn-primary magnetic">
+              <span>Explore Graphic Designs</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#projects" class="btn btn-ghost magnetic">
+              <span>View Tech Projects</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics reveal">
+            <div class="metric">
+              <span class="metric-val">Ps &bull; Ai &bull; Id</span>
+              <span class="metric-label">Adobe Creative Suite</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">8.0 CGPA</span>
+              <span class="metric-label">B.Tech AI &amp; Data Science</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">UI + AI</span>
+              <span class="metric-label">Figma, Flask &amp; CNN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Motion Graphic Composition -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="artboard-frame">
+            <div class="artboard-header">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="artboard-tag">ARTBOARD_01 // MOTION_GRAPHIC.SVG</span>
+            </div>
+            <div class="artboard-stage">
+              <!-- Rotating Kinetic Badge -->
+              <svg class="kinetic-badge" viewBox="0 0 200 200">
+                <defs>
+                  <path id="badgeCircle" d="M 100, 100 m -72, 0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
+                </defs>
+                <text fill="currentColor" font-size="13.5" font-family="JetBrains Mono, monospace" letter-spacing="3.2">
+                  <textPath href="#badgeCircle">GRAPHIC DESIGN • MOTION • AI &amp; DS • TYPOGRAPHY • </textPath>
+                </text>
+              </svg>
+
+              <!-- Layered Animated Vector Artwork -->
+              <svg class="hero-svg-art" viewBox="0 0 420 420" fill="none">
+                <defs>
+                  <linearGradient id="gradCoral" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff4d2e" />
+                    <stop offset="100%" stop-color="#ff9944" />
+                  </linearGradient>
+                  <linearGradient id="gradViolet" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7c5cff" />
+                    <stop offset="100%" stop-color="#00d2ff" />
+                  </linearGradient>
+                  <linearGradient id="gradLime" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#c8ff2e" />
+                    <stop offset="100%" stop-color="#22e58a" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Background Grid -->
+                <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                  <line x1="70" y1="20" x2="70" y2="400" />
+                  <line x1="140" y1="20" x2="140" y2="400" />
+                  <line x1="210" y1="20" x2="210" y2="400" />
+                  <line x1="280" y1="20" x2="280" y2="400" />
+                  <line x1="350" y1="20" x2="350" y2="400" />
+                  <line x1="20" y1="70" x2="400" y2="70" />
+                  <line x1="20" y1="140" x2="400" y2="140" />
+                  <line x1="20" y1="210" x2="400" y2="210" />
+                  <line x1="20" y1="280" x2="400" y2="280" />
+                  <line x1="20" y1="350" x2="400" y2="350" />
+                </g>
+
+                <!-- Animated Orbit Rings -->
+                <circle class="svg-spin-slow" cx="210" cy="210" r="145" stroke="url(#gradViolet)" stroke-width="1.5" stroke-dasharray="10 8" />
+                <circle class="svg-spin-reverse" cx="210" cy="210" r="110" stroke="url(#gradCoral)" stroke-width="2" stroke-dasharray="40 16" />
+
+                <!-- Morphing Blob / Abstract Composition -->
+                <path class="svg-float" d="M210 95 C270 95, 325 145, 325 210 C325 275, 275 320, 210 320 C145 320, 95 270, 95 210 C95 145, 150 95, 210 95 Z" fill="url(#gradViolet)" opacity="0.22" />
+                <polygon class="svg-float-delayed" points="210,112 298,262 122,262" stroke="url(#gradLime)" stroke-width="2.5" fill="rgba(200,255,46,0.08)" />
+                <circle class="svg-pulse" cx="210" cy="210" r="54" fill="url(#gradCoral)" />
+
+                <!-- Vector Pen Bezier Handles -->
+                <line x1="120" y1="140" x2="300" y2="280" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" />
+                <rect x="114" y="134" width="12" height="12" fill="#0a0a0f" stroke="#c8ff2e" stroke-width="2" />
+                <rect x="294" y="274" width="12" height="12" fill="#0a0a0f" stroke="#c8ff2e" stroke-width="2" />
+                <circle cx="210" cy="210" r="6" fill="#ffffff" />
+
+                <!-- Floating Typography Accents -->
+                <text x="50" y="64" fill="#c8ff2e" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">CMYK / RGB</text>
+                <text x="275" y="370" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">VECTOR.AI</text>
+              </svg>
+            </div>
+            <div class="artboard-footer">
+              <span>Bezier &bull; Colour Theory &bull; Kinetic Layout</span>
+              <span class="badge-live">60 FPS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Kinetic Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ADOBE PHOTOSHOP</span><span class="sep">&diams;</span>
+        <span>ADOBE ILLUSTRATOR</span><span class="sep">&diams;</span>
+        <span>ADOBE INDESIGN</span><span class="sep">&diams;</span>
+        <span>FLYER &amp; POSTER DESIGN</span><span class="sep">&diams;</span>
+        <span>SOCIAL MEDIA CAROUSELS</span><span class="sep">&diams;</span>
+        <span>TYPOGRAPHY &amp; COLOUR THEORY</span><span class="sep">&diams;</span>
+        <span>FIGMA UI/UX</span><span class="sep">&diams;</span>
+        <span>AI &amp; DEEP LEARNING</span><span class="sep">&diams;</span>
+        <!-- Duplicate for seamless loop -->
+        <span>ADOBE PHOTOSHOP</span><span class="sep">&diams;</span>
+        <span>ADOBE ILLUSTRATOR</span><span class="sep">&diams;</span>
+        <span>ADOBE INDESIGN</span><span class="sep">&diams;</span>
+        <span>FLYER &amp; POSTER DESIGN</span><span class="sep">&diams;</span>
+        <span>SOCIAL MEDIA CAROUSELS</span><span class="sep">&diams;</span>
+        <span>TYPOGRAPHY &amp; COLOUR THEORY</span><span class="sep">&diams;</span>
+        <span>FIGMA UI/UX</span><span class="sep">&diams;</span>
+        <span>AI &amp; DEEP LEARNING</span><span class="sep">&diams;</span>
+      </div>
+    </div>
+
+    <!-- Graphic Design & Motion Graphics Showcase -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // VISUAL COMMUNICATION &amp; MOTION</span>
+          <h2 class="section-title">Graphic Design &amp; <span class="gradient-text">Motion Showcase</span></h2>
+          <p class="section-subtitle">
+            Interactive design compositions inspired by my college promotional flyers, social media carousels,
+            editorial layouts, and kinetic vector experiments.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Card 1: Promotional Event Flyer -->
+          <article class="design-card tilt-card reveal">
+            <div class="design-visual poster-art">
+              <div class="poster-bg-shapes">
+                <span class="shape-circle"></span>
+                <span class="shape-grid"></span>
+              </div>
+              <div class="poster-content">
+                <span class="poster-tag">COLLEGE FEST // 2026</span>
+                <h3>TECH<br />PULSE<br /><span class="outline-text">SYMPOSIUM</span></h3>
+                <div class="poster-wave">
+                  <svg viewBox="0 0 240 48" fill="none">
+                    <path class="wave-path" d="M0 24 Q 30 4, 60 24 T 120 24 T 180 24 T 240 24" stroke="#c8ff2e" stroke-width="3" fill="none" />
+                    <path class="wave-path-2" d="M0 32 Q 30 12, 60 32 T 120 32 T 180 32 T 240 32" stroke="#ff4d2e" stroke-width="2" fill="none" opacity="0.7" />
+                  </svg>
+                </div>
+                <div class="poster-footer">
+                  <span>JCT COLLEGE</span>
+                  <span>PHOTOSHOP &bull; ILLUSTRATOR</span>
+                </div>
+              </div>
+            </div>
+            <div class="design-meta">
+              <span class="design-cat">Promotional Flyer Design</span>
+              <h4>Event Poster &amp; Visual Identity</h4>
+              <p>Bold typographic hierarchy, high-contrast colour palette, and geometric motion accents crafted for college events.</p>
+              <div class="card-tool-links">
+                <a href="tool.html?id=photoshop" class="mini-tool-link">Ps &bull; Photoshop &rarr;</a>
+                <a href="tool.html?id=illustrator" class="mini-tool-link">Ai &bull; Illustrator &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Interactive Social Media Carousel -->
+          <article class="design-card tilt-card reveal">
+            <div class="design-visual carousel-art">
+              <div class="carousel-topbar">
+                <span class="carousel-badge">SWIPE CAROUSEL</span>
+                <div class="carousel-controls">
+                  <button type="button" class="car-btn" id="carPrev" aria-label="Previous slide">&larr;</button>
+                  <span id="carCounter">1 / 3</span>
+                  <button type="button" class="car-btn" id="carNext" aria-label="Next slide">&rarr;</button>
+                </div>
+              </div>
+
+              <div class="carousel-viewport">
+                <div class="carousel-slides" id="carouselSlides">
+                  <div class="car-slide slide-1">
+                    <span class="slide-num">01</span>
+                    <h5>COLOUR<br />THEORY</h5>
+                    <p>Balancing 60-30-10 ratios for instant visual impact.</p>
+                    <div class="swatch-row">
+                      <span style="background:#ff4d2e"></span>
+                      <span style="background:#7c5cff"></span>
+                      <span style="background:#c8ff2e"></span>
+                    </div>
+                  </div>
+                  <div class="car-slide slide-2">
+                    <span class="slide-num">02</span>
+                    <h5>TYPE<br />HIERARCHY</h5>
+                    <p>Pairing expressive display fonts with crisp sans-serif copy.</p>
+                    <div class="type-bars">
+                      <span>Aa</span><span>Bb</span><span>Cc</span>
+                    </div>
+                  </div>
+                  <div class="car-slide slide-3">
+                    <span class="slide-num">03</span>
+                    <h5>GRID &amp;<br />ALIGNMENT</h5>
+                    <p>Structured margins &amp; whitespace for effortless reading.</p>
+                    <div class="mini-grid-icon">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="design-meta">
+              <span class="design-cat">Social Media Creatives</span>
+              <h4>Interactive Carousel Deck</h4>
+              <p>Multi-slide social media carousel system designed for seamless swipe storytelling and consistent brand rhythm.</p>
+              <div class="card-tool-links">
+                <a href="tool.html?id=graphic-design" class="mini-tool-link">GD &bull; Carousel Design &rarr;</a>
+                <a href="tool.html?id=design-fundamentals" class="mini-tool-link">UI &bull; Colour &amp; Type &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Editorial InDesign Spread & Vector Art -->
+          <article class="design-card tilt-card reveal">
+            <div class="design-visual editorial-art">
+              <div class="spread-book">
+                <div class="spread-page left-page">
+                  <span class="page-folio">P. 04</span>
+                  <div class="editorial-headline">VISUAL<br />RHYTHM</div>
+                  <div class="editorial-lines">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="spread-spine"></div>
+                <div class="spread-page right-page">
+                  <svg class="vector-flower" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="42" stroke="#7c5cff" stroke-width="1.5" stroke-dasharray="4 4" class="svg-spin-slow" />
+                    <path d="M60 18 C75 40, 75 80, 60 102 C45 80, 45 40, 60 18 Z" fill="#ff4d2e" opacity="0.85" />
+                    <path d="M18 60 C40 45, 80 45, 102 60 C80 75, 40 75, 18 60 Z" fill="#c8ff2e" opacity="0.75" />
+                    <circle cx="60" cy="60" r="10" fill="#0a0a0f" stroke="#ffffff" stroke-width="2" />
+                  </svg>
+                  <span class="page-folio right">INDESIGN</span>
+                </div>
+              </div>
+            </div>
+            <div class="design-meta">
+              <span class="design-cat">Print &amp; Vector Illustration</span>
+              <h4>Editorial Layout &amp; Vector Art</h4>
+              <p>Clean multi-column magazine spreads in Adobe InDesign paired with custom geometric vector illustrations from Illustrator.</p>
+              <div class="card-tool-links">
+                <a href="tool.html?id=indesign" class="mini-tool-link">Id &bull; InDesign &rarr;</a>
+                <a href="tool.html?id=illustrator" class="mini-tool-link">Ai &bull; Vector Art &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Kinetic Motion Graphics Lab -->
+          <article class="design-card tilt-card reveal">
+            <div class="design-visual motion-lab-art" id="motionLab">
+              <div class="motion-lab-header">
+                <span class="lab-badge">KINETIC LOOP</span>
+                <button type="button" class="car-btn" id="toggleMotionBtn">Pause</button>
+              </div>
+              <svg class="kinetic-svg" viewBox="0 0 280 180" fill="none">
+                <rect class="k-bar k-1" x="30" y="50" width="24" height="80" rx="12" fill="#ff4d2e" />
+                <rect class="k-bar k-2" x="72" y="30" width="24" height="120" rx="12" fill="#7c5cff" />
+                <rect class="k-bar k-3" x="114" y="60" width="24" height="60" rx="12" fill="#c8ff2e" />
+                <rect class="k-bar k-4" x="156" y="25" width="24" height="130" rx="12" fill="#00d2ff" />
+                <rect class="k-bar k-5" x="198" y="45" width="24" height="90" rx="12" fill="#ff4d2e" />
+                <circle class="k-orb" cx="242" cy="90" r="14" fill="#ffffff" />
+              </svg>
+            </div>
+            <div class="design-meta">
+              <span class="design-cat">Motion Graphics</span>
+              <h4>Kinetic Rhythm &amp; SVG Motion</h4>
+              <p>Procedural CSS &amp; SVG keyframe choreography exploring timing curves, easing, and rhythmic visual energy.</p>
+              <div class="card-tool-links">
+                <a href="tool.html?id=motion-graphics" class="mini-tool-link">MG &bull; Motion Graphics &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Cropped Graphic Design Posters Gallery -->
+        <div id="posters" class="posters-gallery-block">
+          <div class="posters-subhead reveal">
+            <div>
+              <span class="section-kicker">01B // POSTER PORTFOLIO (4:5 PRINT &amp; DIGITAL)</span>
+              <h3 class="posters-title">Featured <span class="gradient-text">Graphic Design Posters</span></h3>
+            </div>
+            <p class="posters-desc">Click any poster to inspect the Adobe tools, typography fonts, and colour palette used.</p>
+          </div>
+
+          <div class="posters-grid">
+            <a href="poster.html?id=poster-4" class="poster-gallery-card tilt-card reveal">
+              <div class="poster-thumb-wrap">
+                <img src="assets/posters/poster-4-cinematic-red.jpg" alt="Crimson Silhouette Cinematic Poster" loading="lazy" />
+                <span class="poster-hover-badge">View Tools, Fonts &amp; Colours &rarr;</span>
+              </div>
+              <div class="poster-card-info">
+                <div class="poster-dots">
+                  <span style="background:#D62828"></span><span style="background:#1A1A1A"></span><span style="background:#F1F1F1"></span>
+                </div>
+                <h4>Crimson Silhouette Cinematic Poster</h4>
+                <span class="poster-tools-tag">Photoshop &bull; Playfair Display</span>
+              </div>
+            </a>
+
+            <a href="poster.html?id=poster-5" class="poster-gallery-card tilt-card reveal">
+              <div class="poster-thumb-wrap">
+                <img src="assets/posters/poster-5-neon-party.jpg" alt="Neon Disco Nightlife Poster" loading="lazy" />
+                <span class="poster-hover-badge">View Tools, Fonts &amp; Colours &rarr;</span>
+              </div>
+              <div class="poster-card-info">
+                <div class="poster-dots">
+                  <span style="background:#FF0066"></span><span style="background:#8A2BE2"></span><span style="background:#00D4FF"></span>
+                </div>
+                <h4>Neon Disco Nightlife Poster</h4>
+                <span class="poster-tools-tag">Photoshop &bull; Illustrator &bull; Bebas Neue</span>
+              </div>
+            </a>
+
+            <a href="poster.html?id=poster-6" class="poster-gallery-card tilt-card reveal">
+              <div class="poster-thumb-wrap">
+                <img src="assets/posters/poster-6-college-event.jpg" alt="College Event Ripped-Paper Poster" loading="lazy" />
+                <span class="poster-hover-badge">View Tools, Fonts &amp; Colours &rarr;</span>
+              </div>
+              <div class="poster-card-info">
+                <div class="poster-dots">
+                  <span style="background:#F4B400"></span><span style="background:#E67E22"></span><span style="background:#6B7F3E"></span>
+                </div>
+                <h4>College Event Ripped-Paper Poster</h4>
+                <span class="poster-tools-tag">Photoshop &bull; InDesign &bull; Bebas Neue</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical & Design Skills -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 // TOOLKIT &amp; CAPABILITIES</span>
+          <h2 class="section-title">Design Craft &amp; <span class="gradient-text">Technical Stack</span></h2>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Design Skills -->
+          <div class="skills-panel reveal">
+            <div class="panel-header">
+              <span class="panel-icon">✦</span>
+              <h3>Graphic Design &amp; Adobe Suite</h3>
+            </div>
+
+            <div class="skill-bars">
+              <a href="tool.html?id=photoshop" class="skill-item skill-link">
+                <div class="skill-top">
+                  <span><strong>Adobe Photoshop</strong> — Image editing, photo manipulation &amp; poster design</span>
+                  <span class="skill-tag">Ps &rarr;</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" data-width="92%"></div></div>
+              </a>
+
+              <a href="tool.html?id=illustrator" class="skill-item skill-link">
+                <div class="skill-top">
+                  <span><strong>Adobe Illustrator</strong> — Vector graphics, illustrations &amp; creative elements</span>
+                  <span class="skill-tag">Ai &rarr;</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+              </a>
+
+              <a href="tool.html?id=indesign" class="skill-item skill-link">
+                <div class="skill-top">
+                  <span><strong>Adobe InDesign</strong> — Page layouts, typography &amp; print design</span>
+                  <span class="skill-tag">Id &rarr;</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" data-width="86%"></div></div>
+              </a>
+
+              <a href="tool.html?id=graphic-design" class="skill-item skill-link">
+                <div class="skill-top">
+                  <span><strong>Graphic Design</strong> — Flyer design, carousels, social media creatives &amp; composition</span>
+                  <span class="skill-tag">GD &rarr;</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" data-width="94%"></div></div>
+              </a>
+
+              <a href="tool.html?id=design-fundamentals" class="skill-item skill-link">
+                <div class="skill-top">
+                  <span><strong>Design Fundamentals</strong> — Colour theory, typography, alignment &amp; layout</span>
+                  <span class="skill-tag">UI &rarr;</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Engineering & AI Skills -->
+          <div class="skills-panel reveal">
+            <div class="panel-header">
+              <span class="panel-icon">&lt;/&gt;</span>
+              <h3>AI, Web Development &amp; Security</h3>
+            </div>
+
+            <p class="panel-desc">
+              Grounded in Artificial Intelligence &amp; Data Science engineering, I build intelligent systems and interactive web experiences from wireframe to deployment.
+            </p>
+
+            <div class="chip-grid">
+              <a href="tool.html?id=figma" class="tech-chip highlight">Figma &rarr;</a>
+              <a href="tool.html?id=motion-graphics" class="tech-chip">HTML5 &amp; CSS3 Motion &rarr;</a>
+              <a href="tool.html?id=ai-engineering" class="tech-chip">Python &rarr;</a>
+              <a href="tool.html?id=ai-engineering" class="tech-chip">Flask &amp; SQLite &rarr;</a>
+              <a href="tool.html?id=ai-engineering" class="tech-chip highlight">Machine Learning &rarr;</a>
+              <a href="tool.html?id=ai-engineering" class="tech-chip highlight">Deep Learning (CNN) &rarr;</a>
+              <a href="tool.html?id=ai-engineering" class="tech-chip">GitHub &amp; VS Code &rarr;</a>
+              <a href="tool.html?id=ai-engineering" class="tech-chip">Cyber Security &rarr;</a>
+            </div>
+
+            <div class="creative-callout">
+              <div class="callout-icon">⚡</div>
+              <div>
+                <strong>Design + Engineering Advantage</strong>
+                <p>Able to design high-converting interfaces in Figma &amp; Adobe CC and bring them to life in code with Python, HTML/CSS, and AI models.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 // CREATIVE EXPERIENCE</span>
+          <h2 class="section-title">Graphic Design <span class="gradient-text">Experience</span></h2>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="exp-left">
+            <span class="exp-badge">Creative &amp; Design Work</span>
+            <h3>College Creative &amp; Design Work</h3>
+            <p class="exp-org">College-Based Creative Work</p>
+            <div class="exp-tools">
+              <span>Photoshop</span>
+              <span>Illustrator</span>
+              <span>InDesign</span>
+            </div>
+          </div>
+
+          <ul class="exp-list">
+            <li>Designed promotional flyers and social media carousel posts for college activities and events.</li>
+            <li>Created visual layouts using Adobe Photoshop, Illustrator, and InDesign.</li>
+            <li>Worked on typography, colour combinations, image placement, and overall visual presentation.</li>
+            <li>Developed designs tailored to event requirements and promotional needs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // FEATURED ENGINEERING &amp; UI</span>
+          <h2 class="section-title">Selected <span class="gradient-text">Projects</span></h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: MiniMart -->
+          <a href="project.html?id=minimart" target="_blank" rel="noopener noreferrer" class="project-card project-link tilt-card reveal">
+            <div class="project-preview minimart-preview">
+              <svg viewBox="0 0 360 180" fill="none">
+                <rect x="20" y="18" width="320" height="144" rx="12" fill="#13131d" stroke="rgba(255,255,255,0.12)" />
+                <rect x="36" y="34" width="120" height="12" rx="6" fill="#ff4d2e" />
+                <rect x="276" y="34" width="48" height="12" rx="6" fill="rgba(255,255,255,0.15)" />
+                <!-- Product Cards -->
+                <rect x="36" y="64" width="88" height="80" rx="8" fill="#1d1d2b" stroke="rgba(255,255,255,0.08)" />
+                <rect x="46" y="74" width="68" height="38" rx="5" fill="rgba(255,77,46,0.22)" />
+                <rect x="46" y="120" width="46" height="6" rx="3" fill="#ffffff" opacity="0.7" />
+                <rect x="46" y="130" width="30" height="6" rx="3" fill="#c8ff2e" />
+
+                <rect x="136" y="64" width="88" height="80" rx="8" fill="#1d1d2b" stroke="rgba(255,255,255,0.08)" />
+                <rect x="146" y="74" width="68" height="38" rx="5" fill="rgba(124,92,255,0.25)" />
+                <rect x="146" y="120" width="52" height="6" rx="3" fill="#ffffff" opacity="0.7" />
+                <rect x="146" y="130" width="34" height="6" rx="3" fill="#c8ff2e" />
+
+                <rect x="236" y="64" width="88" height="80" rx="8" fill="#1d1d2b" stroke="rgba(255,255,255,0.08)" />
+                <rect x="246" y="74" width="68" height="38" rx="5" fill="rgba(200,255,46,0.18)" />
+                <rect x="246" y="120" width="42" height="6" rx="3" fill="#ffffff" opacity="0.7" />
+                <rect x="246" y="130" width="28" height="6" rx="3" fill="#c8ff2e" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">PROJECT 01</span>
+                <span class="project-type">Full-Stack &amp; UI/UX</span>
+              </div>
+              <h3>MiniMart &ndash; Online Shopping Website</h3>
+              <ul>
+                <li>Designed a user-friendly e-commerce interface using Figma, featuring product browsing, product details, and shopping cart workflows.</li>
+                <li>Developed the frontend using HTML and CSS, integrated with Python Flask and SQLite for backend operations.</li>
+              </ul>
+              <div class="project-tags">
+                <span>Figma</span><span>HTML</span><span>CSS</span><span>Python</span><span>Flask</span><span>SQLite</span>
+              </div>
+              <span class="open-tab-hint">Open Project Case Study in New Tab &nearr;</span>
+            </div>
+          </a>
+
+          <!-- Project 2: AI Groundnut Leaf Disease Detection -->
+          <a href="project.html?id=groundnut-ai" target="_blank" rel="noopener noreferrer" class="project-card project-link tilt-card reveal">
+            <div class="project-preview ai-preview">
+              <svg viewBox="0 0 360 180" fill="none">
+                <rect x="20" y="18" width="320" height="144" rx="12" fill="#13131d" stroke="rgba(255,255,255,0.12)" />
+                <!-- Leaf Illustration -->
+                <path d="M95 130 C70 95, 85 50, 145 45 C150 95, 130 125, 95 130 Z" fill="rgba(200,255,46,0.22)" stroke="#c8ff2e" stroke-width="2" />
+                <path d="M95 130 Q118 88 145 45" stroke="#c8ff2e" stroke-width="1.5" />
+                <!-- Scan Line -->
+                <line class="scan-line" x1="65" y1="88" x2="165" y2="88" stroke="#00d2ff" stroke-width="2" />
+                <!-- CNN Nodes -->
+                <g stroke="rgba(124,92,255,0.6)" stroke-width="1.5">
+                  <line x1="190" y1="60" x2="245" y2="50" />
+                  <line x1="190" y1="60" x2="245" y2="90" />
+                  <line x1="190" y1="120" x2="245" y2="90" />
+                  <line x1="190" y1="120" x2="245" y2="130" />
+                  <line x1="245" y1="50" x2="300" y2="90" />
+                  <line x1="245" y1="90" x2="300" y2="90" />
+                  <line x1="245" y1="130" x2="300" y2="90" />
+                </g>
+                <circle cx="190" cy="60" r="7" fill="#7c5cff" />
+                <circle cx="190" cy="120" r="7" fill="#7c5cff" />
+                <circle cx="245" cy="50" r="7" fill="#00d2ff" />
+                <circle cx="245" cy="90" r="7" fill="#00d2ff" />
+                <circle cx="245" cy="130" r="7" fill="#00d2ff" />
+                <circle cx="300" cy="90" r="10" fill="#c8ff2e" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">PROJECT 02</span>
+                <span class="project-type">Computer Vision &amp; AI</span>
+              </div>
+              <h3>AI-Powered Groundnut Leaf Disease Detection</h3>
+              <ul>
+                <li>Developed an AI-based image classification system to identify diseases in groundnut leaves.</li>
+                <li>Trained and evaluated a Convolutional Neural Network (CNN) model to support early identification of plant diseases.</li>
+              </ul>
+              <div class="project-tags">
+                <span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>CNN</span>
+              </div>
+              <span class="open-tab-hint">Open Project Case Study in New Tab &nearr;</span>
+            </div>
+          </a>
+
+          <!-- Project 3: Graphic Design Posters (College Event Series) -->
+          <a href="project.html?id=techpulse-posters" target="_blank" rel="noopener noreferrer" class="project-card project-link tilt-card reveal">
+            <div class="project-preview poster-proj-preview">
+              <div class="mini-poster-trio">
+                <div class="mini-poster p-coral">
+                  <span>FEST // 2026</span>
+                  <strong>DESIGN<br/>FUTURE</strong>
+                  <small>PHOTOSHOP</small>
+                </div>
+                <div class="mini-poster p-violet">
+                  <span>SYMPOSIUM</span>
+                  <strong>AI &amp; CODE<br/>SUMMIT</strong>
+                  <small>ILLUSTRATOR</small>
+                </div>
+                <div class="mini-poster p-lime">
+                  <span>CULTURAL</span>
+                  <strong>PULSE<br/>NIGHT</strong>
+                  <small>PRINT FLYER</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">PROJECT 03</span>
+                <span class="project-type">Graphic Design Posters</span>
+              </div>
+              <h3>College Event &amp; Tech Fest Poster Series</h3>
+              <ul>
+                <li>Designed promotional flyers and high-contrast event posters for college activities using Photoshop and Illustrator.</li>
+                <li>Focused on bold typographic hierarchy, colour combinations, and print-ready visual composition.</li>
+              </ul>
+              <div class="project-tags">
+                <span>Photoshop</span><span>Illustrator</span><span>Typography</span><span>Flyer Design</span>
+              </div>
+              <span class="open-tab-hint">Open Poster Case Study in New Tab &nearr;</span>
+            </div>
+          </a>
+
+          <!-- Project 4: Social Media Carousel & Brand Poster Pack -->
+          <a href="project.html?id=social-carousel-posters" target="_blank" rel="noopener noreferrer" class="project-card project-link tilt-card reveal">
+            <div class="project-preview poster-proj-preview">
+              <div class="mini-poster-trio">
+                <div class="mini-poster p-violet">
+                  <span>SLIDE 01</span>
+                  <strong>COLOUR<br/>THEORY</strong>
+                  <small>60-30-10</small>
+                </div>
+                <div class="mini-poster p-coral">
+                  <span>SLIDE 02</span>
+                  <strong>TYPE<br/>SYSTEM</strong>
+                  <small>HIERARCHY</small>
+                </div>
+                <div class="mini-poster p-cyan">
+                  <span>SLIDE 03</span>
+                  <strong>GRID<br/>LAYOUT</strong>
+                  <small>INDESIGN</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">PROJECT 04</span>
+                <span class="project-type">Graphic Design Posters</span>
+              </div>
+              <h3>Social Media Carousel &amp; Brand Poster Pack</h3>
+              <ul>
+                <li>Created cohesive multi-slide social media carousel posters with structured grids in Adobe InDesign and Illustrator.</li>
+                <li>Balanced image placement, margins, and colour harmony for engaging digital storytelling.</li>
+              </ul>
+              <div class="project-tags">
+                <span>InDesign</span><span>Photoshop</span><span>Carousels</span><span>Layout</span>
+              </div>
+              <span class="open-tab-hint">Open Poster Case Study in New Tab &nearr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Training -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // CREDENTIALS</span>
+          <h2 class="section-title">Education &amp; <span class="gradient-text">Training</span></h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card reveal">
+            <div class="edu-year">2022 &ndash; 2026</div>
+            <h3>Bachelor of Technology &ndash; Artificial Intelligence &amp; Data Science Engineering</h3>
+            <p class="edu-inst">JCT College of Engineering and Technology</p>
+            <div class="edu-score">CGPA: <span>8.0</span></div>
+          </div>
+
+          <div class="edu-card reveal">
+            <div class="edu-year">3 Months Program</div>
+            <h3>Cyber Security Training &ndash; ICT Academy</h3>
+            <p class="edu-inst">ICT Academy</p>
+            <ul class="edu-bullets">
+              <li>Completed a three-month training program covering Cyber Security fundamentals, network security, and information security concepts.</li>
+              <li>Gained a solid understanding of common security threats and foundational digital security practices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-info">
+            <span class="section-kicker">06 // GET IN TOUCH</span>
+            <h2>Let&rsquo;s create something <span class="gradient-text">visual &amp; intelligent.</span></h2>
+            <p>
+              Open to Graphic Design, UI/UX, and AI/Data Science opportunities. Feel free to reach out directly or send a quick message.
+            </p>
+
+            <div class="contact-cards">
+              <button type="button" class="contact-item copy-btn" data-copy="mohanpriyank7@gmail.com">
+                <span class="c-label">Email (click to copy)</span>
+                <span class="c-val">mohanpriyank7@gmail.com</span>
+              </button>
+
+              <button type="button" class="contact-item copy-btn" data-copy="7010523826">
+                <span class="c-label">Phone (click to copy)</span>
+                <span class="c-val">+91 7010523826</span>
+              </button>
+
+              <div class="contact-item">
+                <span class="c-label">Location</span>
+                <span class="c-val">Bangalore, Karnataka</span>
+              </div>
+
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-item link-item">
+                <span class="c-label">LinkedIn</span>
+                <span class="c-val">View LinkedIn Profile &nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Project or Role Details</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your design or engineering project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width magnetic">
+              <span>Send Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mohana Priyan K. Crafted with Graphic Design &amp; Motion.</p>
+      <a href="#hero" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

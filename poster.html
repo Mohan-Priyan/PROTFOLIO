@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poster Breakdown — Mohana Priyan K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-page">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MP</span>
+        <span class="brand-text">MohanProt<span class="accent">.</span></span>
+      </a>
+      <a href="index.html#posters" class="btn btn-ghost detail-back-btn">&larr; Back to Graphic Design</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container detail-container">
+      <div class="poster-detail-layout">
+        <!-- Left: Cropped Poster Artwork -->
+        <div class="poster-artwork-frame">
+          <img id="posterImg" src="" alt="Graphic Design Poster" />
+          <div class="poster-size-bar">
+            <span id="posterSize">600 &times; 750 px (4:5)</span>
+            <span>READY FOR PRINT &amp; SOCIAL</span>
+          </div>
+        </div>
+
+        <!-- Right: Tools, Fonts & Colours Used -->
+        <div class="poster-specs-col">
+          <div class="detail-kicker-row">
+            <span class="section-kicker" id="posterCategory">GRAPHIC DESIGN POSTER</span>
+          </div>
+          <h1 class="detail-title" id="posterTitle">Loading Poster...</h1>
+          <p class="detail-tagline" id="posterNotes"></p>
+
+          <!-- Tools Used -->
+          <section class="detail-card spec-block">
+            <h2>Tools Created With</h2>
+            <div class="poster-tools-list" id="posterTools"></div>
+          </section>
+
+          <!-- Fonts Used -->
+          <section class="detail-card spec-block">
+            <h2>Fonts Used</h2>
+            <div class="poster-fonts-list" id="posterFonts"></div>
+          </section>
+
+          <!-- Colour Palette -->
+          <section class="detail-card spec-block">
+            <h2>Colour Palette <small class="copy-hint">(click hex to copy)</small></h2>
+            <div class="poster-palette-grid" id="posterPalette"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="detail-switcher">
+        <span class="switcher-label">Browse Other Graphic Design Posters:</span>
+        <div class="switcher-links" id="otherPosters"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mohana Priyan K. Graphic Design &amp; AI/DS Portfolio.</p>
+      <a href="index.html#posters" class="back-top">All Posters &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'poster-4';
+      const posters = window.PORTFOLIO_DATA?.posters || {};
+      const data = posters[id] || Object.values(posters)[0];
+      if (!data) return;
+
+      document.title = `${data.title} — Mohana Priyan K`;
+      const img = document.getElementById('posterImg');
+      img.src = data.image;
+      img.alt = data.title;
+
+      document.getElementById('posterSize').textContent = data.size;
+      document.getElementById('posterCategory').textContent = data.category.toUpperCase();
+      document.getElementById('posterTitle').textContent = data.title;
+      document.getElementById('posterNotes').textContent = data.notes;
+
+      document.getElementById('posterTools').innerHTML = data.tools
+        .map(
+          (t) => `
+          <a href="${t.link}" class="poster-tool-row">
+            <strong>${t.name} &rarr;</strong>
+            <span>${t.role}</span>
+          </a>`
+        )
+        .join('');
+
+      const fontFamilyMap = {
+        'Anton': "'Anton', sans-serif",
+        'Montserrat': "'Montserrat', sans-serif",
+        'Bebas Neue': "'Bebas Neue', sans-serif",
+        'Playfair Display': "'Playfair Display', serif",
+        'Brush Script': "'Caveat', cursive"
+      };
+
+      document.getElementById('posterFonts').innerHTML = data.fonts
+        .map(
+          (f) => `
+          <div class="font-spec-item">
+            <div class="font-meta">
+              <strong>${f.name}</strong>
+              <span>${f.style}</span>
+            </div>
+            <div class="font-preview" style="font-family: ${fontFamilyMap[f.name] || 'inherit'}">${f.sample}</div>
+          </div>`
+        )
+        .join('');
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      };
+
+      const paletteEl = document.getElementById('posterPalette');
+      paletteEl.innerHTML = data.colours
+        .map(
+          (c) => `
+          <button type="button" class="swatch-card" data-hex="${c.hex}">
+            <span class="swatch-circle" style="background: ${c.hex}"></span>
+            <div class="swatch-info">
+              <strong>${c.hex}</strong>
+              <span>${c.name}</span>
+            </div>
+          </button>`
+        )
+        .join('');
+
+      paletteEl.querySelectorAll('.swatch-card').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const hex = btn.getAttribute('data-hex');
+          try {
+            await navigator.clipboard.writeText(hex);
+            showToast(`Copied colour ${hex}!`);
+          } catch {
+            showToast(`Colour: ${hex}`);
+          }
+        });
+      });
+
+      document.getElementById('otherPosters').innerHTML = Object.values(posters)
+        .filter((p) => p.id !== data.id)
+        .map((p) => `<a href="poster.html?id=${p.id}" class="tech-chip">${p.title} &rarr;</a>`)
+        .join('');
+    })();
+  </script>
+</body>
+</html>
